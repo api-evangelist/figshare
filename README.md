@@ -74,7 +74,6 @@ Everything profiled for Figshare is published on APIs.io rather than in this rep
 
 ### APIs (10)
 
-- [Figshare Altmetric API](https://apis.io/apis/figshare/figshare-altmetric-api/) — The altmetric API from Figshare — 1 operation(s) for altmetric.
 - [Figshare Articles API](https://apis.io/apis/figshare/figshare-articles-api/) — The articles API from Figshare — 34 operation(s) for articles.
 - [Figshare Authors API](https://apis.io/apis/figshare/figshare-authors-api/) — The authors API from Figshare — 2 operation(s) for authors.
 - [Figshare Collections API](https://apis.io/apis/figshare/figshare-collections-api/) — The collections API from Figshare — 21 operation(s) for collections.
@@ -84,6 +83,7 @@ Everything profiled for Figshare is published on APIs.io rather than in this rep
 - [Figshare Projects API](https://apis.io/apis/figshare/figshare-projects-api/) — The projects API from Figshare — 17 operation(s) for projects.
 - [Figshare Symplectic API](https://apis.io/apis/figshare/figshare-symplectic-api/) — The symplectic API from Figshare — 5 operation(s) for symplectic.
 - [Figshare OAUTH API](https://apis.io/apis/figshare/figshare-oauth-api/) — The oauth API from Figshare — 1 operation(s) for oauth.
+- [Figshare Altmetric API](https://apis.io/apis/figshare/figshare-altmetric-api/) — The altmetric API from Figshare, for altmetric.
 
 ### Published properties
 
@@ -95,20 +95,24 @@ Which operations an agent can call, which act, and which need a human in the loo
 
 - [Figshare Agentic Access](https://apis.io/agentic-access/figshare/figshare-agentic-access/)
 
-#### JSON Schema (13)
+#### JSON Schema (17)
 
 The data models the API reads and writes.
 
 - [Account](https://apis.io/schemas/figshare/figshare-account/)
+- [AltmetricInstitution](https://apis.io/schemas/figshare/figshare-altmetric-institution/)
 - [Article](https://apis.io/schemas/figshare/figshare-article/)
 - [ArticleComplete](https://apis.io/schemas/figshare/figshare-articlecomplete/)
 - [Author](https://apis.io/schemas/figshare/figshare-author/)
 - [Category](https://apis.io/schemas/figshare/figshare-category/)
 - [Collection](https://apis.io/schemas/figshare/figshare-collection/)
 - [CollectionComplete](https://apis.io/schemas/figshare/figshare-collectioncomplete/)
+- [CreateOAuthToken](https://apis.io/schemas/figshare/figshare-create-oauth-token/)
 - [FundingInformation](https://apis.io/schemas/figshare/figshare-fundinginformation/)
 - [License](https://apis.io/schemas/figshare/figshare-license/)
+- [OAuthToken](https://apis.io/schemas/figshare/figshare-oauth-token/)
 - [PrivateFile](https://apis.io/schemas/figshare/figshare-privatefile/)
+- [ProfileUpdateData](https://apis.io/schemas/figshare/figshare-profile-update-data/)
 - [Project](https://apis.io/schemas/figshare/figshare-project/)
 - [ProjectComplete](https://apis.io/schemas/figshare/figshare-projectcomplete/)
 - [PublicFile](https://apis.io/schemas/figshare/figshare-publicfile/)
@@ -159,11 +163,19 @@ Postman and Open Collection request collections.
 - [Figshare altmetric projects API](https://apis.io/collections/figshare/postman-figshare-projects-api/)
 - [Figshare altmetric symplectic API](https://apis.io/collections/figshare/postman-figshare-symplectic-api/)
 
-#### Governance rules (1)
+#### Overlays (2)
+
+OpenAPI overlays, including conversational phrasing for each operation.
+
+- [Figshare Oauth Api Certification Overlay](https://apis.io/overlays/figshare/figshare-oauth-api-certification-overlay/)
+- [Figshare Other Api Certification Overlay](https://apis.io/overlays/figshare/figshare-other-api-certification-overlay/)
+
+#### Governance rules (2)
 
 Spectral rulesets for the provider's contracts.
 
 - [Figshare — jsonschema rules](https://apis.io/rules/figshare/figshare-jsonschema-spectral-rules/)
+- [Figshare API Rules](https://apis.io/rules/figshare/figshare-rules/)
 
 #### Security (2)
 
@@ -202,6 +214,7 @@ Links to the company's own pages. This repository publishes no copy of their spe
 
 - [Website](https://figshare.com/)
 - [Documentation](https://docs.figshare.com/)
+- [API reference](https://docs.figshare.com/v2/)
 - [Pricing](https://info.figshare.com/figshare-plus/)
 - [Support](https://support.figshare.com/)
 - [Blog](https://info.figshare.com/blog/)
@@ -210,18 +223,18 @@ Links to the company's own pages. This repository publishes no copy of their spe
 
 ## API Evangelist rating
 
-**Kin Score 37.3** — thin · rubric 0.24.0 · scored 2026-10-17
+**Kin Score 38.9** — thin · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
 | Discoverability | 66.1 |
-| Contract quality | 66.9 |
+| Contract quality | 79.7 |
 | Contract governance | 23.5 |
-| Operational transparency | 26.3 |
+| Operational transparency | 26.2 |
 | Developer ergonomics | 17.9 |
-| Access clarity | 18.4 |
+| Access clarity | 14.9 |
 
-**Agent readiness 31.2** — agent-ready
+**Agent readiness 32.3** — agent-ready
 
 | Agent-readiness dimension | Result |
 |---|---|
@@ -232,7 +245,7 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Auth Clarity | negotiable (partial credit) |
 | Idempotency | — |
 | Error Semantics | verified |
-| OpenAPI Examples | partial |
+| OpenAPI Examples | verified |
 | Rate Limit Signal | derived (partial credit) |
 | Event Surface Described | — |
 | Agent Skills | — |
@@ -244,8 +257,15 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Protected Resource Metadata | — |
 | Dynamic Client Registration | — |
 | Agentic Commerce | — |
+| Pagination Ratio | — |
+| Operation Distinctiveness | mostly (partial credit) |
+| MCP Tool Quality | na |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | na |
+| Unattended Agent Grants | na |
 
-**Regulatory alignment 26.5** — Education & Research
+**Regulatory alignment 20.6** — Education & Research
 
 The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/figshare/](https://apis.io/providers/figshare/).
 
